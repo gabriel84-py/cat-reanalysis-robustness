@@ -24,11 +24,12 @@ def _download(args):
 
     fn = {"era5": lambda y: era5.download_year(y, args.backend),
           "20crv3": cr20v3.download_year, "jra3q": jra3q.download_year}[args.source]
-    from .data.common import raw_path
+    from .data.common import processed_path, raw_path
 
     for y in range(args.start, args.end + 1):
-        if raw_path(args.source, y).exists() and not args.overwrite:
-            print(f"{args.source} {y}: already downloaded")
+        done = raw_path(args.source, y).exists() or processed_path(args.source, y).exists()
+        if done and not args.overwrite:
+            print(f"{args.source} {y}: already downloaded or processed")
             continue
         for attempt in range(3):
             try:
