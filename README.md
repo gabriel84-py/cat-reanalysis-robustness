@@ -5,11 +5,14 @@
 Gabriel Jean Vermeille and Timothe Jaga--Bouhamouche
 Lycee Jean-Vilar, Villeneuve-les-Avignon, France
 
-> **Status (December 2026):** the full pipeline is written, tested (14 unit
-> tests) and validated on synthetic data with a known answer (positive and
-> negative controls). **The run on the real reanalyses has not been done yet**:
-> it needs internet access to the data servers (see "Run on real data").
-> No result in this repository is a measurement of the real atmosphere.
+> **Status (4 December 2026):** ERA5 (1979-2022) and JRA-3Q (1980-2015)
+> have been downloaded, checked day by day and analysed: experiments E1-E3 on
+> the aircraft-era reanalyses are final. The control dataset 20CRv3 is
+> **incomplete**: 14 of its 36 years passed every data check before the NOAA
+> PSL data server went offline (all PSL datasets answered "No such file or
+> directory" from 22:30 CET). E0, E4 and E5 are therefore shown as
+> **preliminary** (`results/real_preliminary/`). `bash scripts/finish_20crv3.sh`
+> completes 20CRv3 and reruns everything into `results/real/`.
 
 ---
 
@@ -64,7 +67,83 @@ while an aircraft-era step does not.
 | E4 | Is there a 1997 step in ERA5/JRA-3Q minus 20CRv3? | Pettitt test, trend+step regression |
 | E5 | Does the E4 answer survive other diagnostics, thresholds, regions, seasons? | 96 configurations, Benjamini-Hochberg FDR |
 
-## Results so far (methods only, no real data yet)
+## Results on real data
+
+All numbers below come from `results/real_preliminary/results.json`
+(produced by `python -m catrobust experiments`). TI1 = Ellrod index; MOG proxy
+= days above each dataset's own 99th percentile, SOG proxy = above the 99.9th;
+North Atlantic box 40-70N, 70W-10W; 90 % block-bootstrap intervals;
+Mann-Kendall p-values with the AR(1) correction.
+
+### Final (no 20CRv3 needed)
+
+**E1 - Do we reproduce the published ERA5 trend? Yes for the severe class.**
+
+| ERA5, 1979-2020 | our change | 90 % CI | MK p | published (Prosser et al. 2023) |
+|---|---|---|---|---|
+| SOG proxy (TI1 > P99.9) | +48 % | [+20, +88] | 0.022 | +55 % |
+| MOG proxy (TI1 > P99) | +12 % | [+2, +25] | 0.12 | +37 % |
+
+With daily means on a 1.5 deg grid and a single diagnostic we recover the
+severe-turbulence increase (the published value lies inside our interval); the
+moderate class rises less than published.
+
+**E2 - Extended to 2022:** SOG +35 % [+8, +71] (p = 0.12), MOG +6 %
+[-4, +17] (p = 0.45). The 2016-2022 years are on average 7 % below 2009-2015, so
+the trend weakens when the series is extended.
+
+**E3 (aircraft side) - 1980-2015, SOG proxy:**
+
+| dataset | aircraft data | change | 90 % CI | MK p |
+|---|---|---|---|---|
+| ERA5 | yes | +39 % | [+12, +77] | 0.087 |
+| JRA-3Q (00 UTC, every 6th day) | yes | +52 % | [+11, +112] | 0.093 |
+| ERA5 on the same days as JRA-3Q | yes | +55 % | [+20, +100] | 0.11 |
+
+Two independent reanalyses with aircraft data agree on a 40-50 % rise.
+Sub-sampling ERA5 like JRA-3Q moves its trend from +39 % to +55 %: sampling
+alone shifts a 36-year trend by about 15 points, which is the size of
+uncertainty to keep in mind when comparing datasets.
+
+### Preliminary (20CRv3: 14 of 36 years)
+
+| test | result | reading |
+|---|---|---|
+| E0 interannual correlation of box-mean shear with ERA5 (detrended) | r = 0.08 (ERA5), 0.02 (JRA-3Q) | **fails** the pre-registered r >= 0.6 rule |
+| E0 interannual correlation of MOG frequency | r = 0.77 (ERA5), 0.00 (JRA-3Q) | mixed |
+| E0 spatial correlation of MOG maps | r = 0.65 (ERA5), 0.70 (JRA-3Q) | same geography |
+| E3 SOG change in 20CRv3 (no aircraft data) | +58 % [+20, +123] | **as large as with aircraft data** |
+| E3 ratio of trends ERA5 / 20CRv3 | 0.68 | no excess in the aircraft-era reanalysis |
+| E4 1997 step in ERA5 minus 20CRv3 | +0.59 +/- 0.56 sd, p = 0.31 | not significant |
+| E4 1997 step in JRA-3Q minus 20CRv3 | +0.61 +/- 1.51 sd, p = 0.69 | not significant |
+| E5 configurations with a significant positive step (FDR) | 0 of 96 | no artifact anywhere |
+
+**Reading so far.** The surface-pressure-only reanalysis, which never sees an
+aircraft report, shows a rise in severe-turbulence days at least as large as
+ERA5 and JRA-3Q. No 1997 step appears in any of 96 configurations. This points
+towards **H0: the rise is not an artifact of aircraft data**. But two cautions
+stop us from claiming it yet: (1) only 14 control years, unevenly spread; (2)
+the pre-registered validity test E0 fails for box-mean shear, so by our own
+decision rule no conclusion on H1 is allowed until the full 36 years are in.
+The ensemble-mean 20CRv3 is much smoother (its box-mean shear is 27 % lower
+than ERA5's), which may hide year-to-year shear variability; this is a
+finding about the control in itself.
+
+Figures: `results/real_preliminary/fig1_series.png` (time series),
+`fig2_difference_break.png` (E4), `fig3_maps.png` (where turbulence occurs),
+`fig4_sensitivity.png` (E5).
+
+### Data quality checks (lessons learned)
+
+- The NOAA PSL OPeNDAP server sometimes returns **truncated replies padded
+  with zeros or scrambled numbers without any error**. 13 of 27 downloaded
+  20CRv3 years were affected (temperatures of 0 K, 120 m/s jumps between
+  neighbouring grid points). `cr20v3.valid()` now checks every day for range,
+  flat fields and neighbour jumps, and `repair-20crv3` re-downloads only the
+  bad slices. Unit tests cover these cases.
+- ERA5 and JRA-3Q passed the same checks for every year.
+
+## Methods validation (no real data)
 
 All numbers below come from `python -m catrobust validate` and
 `python -m catrobust synthetic` and are stored in `results/`.
@@ -113,7 +192,7 @@ does not. See `docs/RESULTS.md` for details and figures.
 git clone https://github.com/gabriel84-py/cat-reanalysis-robustness.git
 cd cat-reanalysis-robustness
 python -m pip install -e ".[all]"
-python -m pytest                       # 14 tests, a few seconds
+python -m pytest                       # 18 tests, a few seconds
 python -m catrobust validate           # Monte Carlo, ~10 s
 python -m catrobust synthetic --clean  # full pipeline on known-truth data, ~2 min
 ```
@@ -121,22 +200,26 @@ python -m catrobust synthetic --clean  # full pipeline on known-truth data, ~2 m
 ## Run on real data
 
 You need a normal internet connection (a laptop at home, or Google Colab:
-`notebooks/run_on_colab.ipynb`).
+`notebooks/run_on_colab.ipynb`). Everything is free and needs no account.
 
-1. **ERA5** - either create a free account on the
-   [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), accept
-   the ERA5 licence and put your key in `~/.cdsapirc`, then
-   `python -m catrobust download era5 --start 1979 --end 2025 --backend cds`;
-   or, with no account, use the WeatherBench2 copy (1959 to January 2023):
-   `--backend wb2`.
-2. **20CRv3** (no account): `python -m catrobust download 20crv3 --start 1980 --end 2015`
-3. **JRA-3Q** (NSF NCAR GDEX): `python -m catrobust jra3q-catalog` to check the
-   variable names, then `python -m catrobust download jra3q --start 1980 --end 2022`
+```bash
+bash scripts/run_real.sh          # everything, from scratch (a few hours)
+bash scripts/finish_20crv3.sh     # only finish 20CRv3, then rerun the experiments
+```
+
+Step by step:
+
+1. **ERA5** from the public WeatherBench2 copy (1959 to January 2023, 1.5 deg):
+   `python -m catrobust download era5 --start 1979 --end 2022` (~45 s a year).
+   For later years use `--backend cds` with a Copernicus account.
+2. **20CRv3** (NOAA PSL OPeNDAP):
+   `python -m catrobust download 20crv3 --start 1980 --end 2015`, then
+   `python -m catrobust repair-20crv3` (re-fetches any truncated slice).
+3. **JRA-3Q** (NSF NCAR GDEX, byte ranges read through the Kerchunk index):
+   `python -m catrobust download jra3q --start 1980 --end 2015` (~1 min a
+   year; 00 UTC every 6th day, see PROTOCOL.md).
 4. `python -m catrobust process era5 jra3q 20crv3`
 5. `python -m catrobust experiments --out results/real`
-
-Expected volume: about 7 GB for ERA5 on the 1.5 deg grid, less for the others;
-processed diagnostics take a few hundred MB.
 
 ## Limitations (known before seeing real data)
 
@@ -148,11 +231,10 @@ processed diagnostics take a few hundred MB.
   and we say so.
 - One region (North Atlantic) and four diagnostics; published studies use up
   to 21 diagnostics.
-- JRA-3Q catalog names must be checked on first use (see above).
-- The three download functions follow the providers' documentation but could
-  not be run from our development environment (no access to the data servers).
-  Expect small fixes on the first real run; the processing, statistics and
-  experiments are fully tested.
+- JRA-3Q is sub-sampled (00 UTC every 6th day) to keep the download to
+  about 200 MB; the matched ERA5 control shows what this does to a trend.
+- The 20CRv3 files are ensemble means; experiment E0 tests whether they still
+  track ERA5 from year to year (so far: not for box-mean shear).
 
 ## Repository layout
 
@@ -160,8 +242,8 @@ processed diagnostics take a few hundred MB.
 src/catrobust/   diagnostics.py  stats.py  pipeline.py  experiments.py
                  validation.py   figures.py  cli.py  config.py
                  data/ era5.py jra3q.py cr20v3.py synthetic.py common.py
-tests/           unit tests (diagnostics, statistics, pipeline)
-results/         validation/, synthetic/, synthetic_null/  (figures + JSON)
+tests/           unit tests (diagnostics, statistics, pipeline, data checks)
+results/         real_preliminary/, validation/, synthetic/, synthetic_null/
 docs/            PROTOCOL.md, RESULTS.md
 notebooks/       run_on_colab.ipynb
 demo/            3D visualisation of the diagnostics on an idealised jet
@@ -203,6 +285,9 @@ Les reanalyses meteo indiquent +55 % de turbulence en air clair severe au-dessus
 de l'Atlantique Nord entre 1979 et 2020. Nous testons si une partie de cette
 hausse vient de l'arrivee massive des mesures d'avions dans les modeles vers
 1997, en comparant ERA5 et JRA-3Q (avec avions) a 20CRv3 (pression au sol
-seulement). Le code est complet et valide sur des donnees synthetiques : il
-detecte un artefact cache quand il existe et n'en invente pas quand il n'y en a
-pas. Le calcul sur les vraies donnees reste a faire.
+seulement). Sur les vraies donnees, nous retrouvons +48 % dans ERA5 (publie :
++55 %) et +52 % dans JRA-3Q. Resultat preliminaire (14 annees de 20CRv3 sur 36,
+le serveur NOAA etant tombe en panne) : la reanalyse sans avions montre une
+hausse aussi forte (+58 %) et aucune marche en 1997 (0 configuration sur 96).
+Cela va dans le sens d'un signal climatique reel, mais notre propre test de
+validite (E0) n'est pas encore passe : conclusion apres les 36 annees.

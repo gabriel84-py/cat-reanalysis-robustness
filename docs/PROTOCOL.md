@@ -61,3 +61,27 @@ E1, E2, E3 as in README. E5: 3 diagnostics x 4 thresholds x 4 regions x
 - 2026-12-04: Mann-Kendall correction switched from Hamed-Rao to the
   bias-corrected AR(1) factor, because validation V1 showed Hamed-Rao gives
   about 11 % false alarms on 36-year white noise. Decided on synthetic data only.
+- 2026-12-04 (before any 20CRv3 result was computed): data access, imposed
+  by what the servers allow, not by results.
+  - ERA5 is read from the WeatherBench2 copy (1979-2022, 1.5 deg, daily mean
+    of the four 6-hourly analyses). Years 2023 onward would need the CDS.
+  - 20CRv3 daily files are in Dailies/prsSI up to 1980 and Dailies/prsMO from
+    1981; requests are split (one variable, three levels, a third of a year)
+    because larger OPeNDAP replies come back truncated.
+  - JRA-3Q is limited to 1980-2015 and SUBSAMPLED to the 00 UTC analysis every
+    6th day (61 samples a year), because one 6-hourly field is ~3 MB and the
+    full record would be ~17 GB a year from a single server. Its values are
+    instantaneous, not daily means; thresholds stay dataset-specific.
+  - Added control: "era5_on_jra3q_days", ERA5 daily means kept only on the
+    JRA-3Q sample dates, to measure how much the sparse sampling alone
+    changes a trend. Added after a dry run had shown ERA5 and JRA-3Q trends,
+    but before any 20CRv3 number existed.
+- 2026-12-04 (data quality, decided from the raw fields, before any trend or
+  step was computed on 20CRv3): every 20CRv3 slice must pass a day-by-day
+  check (physical range, no flat field, largest jump between neighbouring
+  1 deg grid points below 35 m/s, 10 K or 180 m). Slices that fail are
+  re-downloaded; years that cannot be repaired are left out, never patched.
+- 2026-12-04: the NOAA PSL data server went offline during the download.
+  A PRELIMINARY run uses the 14 20CRv3 years that pass the checks
+  (results/real_preliminary). The pre-registered analysis (all 36 years) is
+  unchanged and will be run with scripts/finish_20crv3.sh.

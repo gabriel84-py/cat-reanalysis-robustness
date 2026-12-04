@@ -56,7 +56,8 @@ PCT_SOG = 99.9
 SENSITIVITY_PCTS = (98.0, 99.0, 99.5, 99.9)
 
 SOURCES = ("era5", "jra3q", "20crv3")
-WITH_AIRCRAFT = {"era5": True, "jra3q": True, "20crv3": False}
+WITH_AIRCRAFT = {"era5": True, "jra3q": True, "20crv3": False,
+                 "era5_on_jra3q_days": True}
 
 
 @dataclass

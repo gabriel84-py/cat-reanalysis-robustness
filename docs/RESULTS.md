@@ -1,6 +1,32 @@
 # Results to date
 
-**Everything here is method validation. No real reanalysis has been analysed yet.**
+Section 0 is the real-data run (ERA5 and JRA-3Q final, 20CRv3 preliminary:
+14 of 36 years). Sections 1-2 validate the method on data with a known answer.
+
+## 0. Real data (`results/real_preliminary/`)
+
+See README "Results on real data" for the tables and their reading. Figures:
+
+![series](../results/real_preliminary/fig1_series.png)
+
+Yearly frequency of the MOG and SOG proxies, relative to each dataset's
+1980-2015 mean; dashed lines are Sen slopes.
+
+![difference](../results/real_preliminary/fig2_difference_break.png)
+
+E4: difference of standardized anomalies (aircraft-era reanalysis minus
+20CRv3) on the 14 common years. Horizontal bars are the pre- and post-1997
+means. No significant step.
+
+![maps](../results/real_preliminary/fig3_maps.png)
+
+Where the MOG proxy occurs (% of days above P99, 1980-2015): the three
+reanalyses agree on the geography (spatial r = 0.65-0.70 with 20CRv3).
+
+![sensitivity](../results/real_preliminary/fig4_sensitivity.png)
+
+E5: 1997 step for 96 configurations; none is significant after
+Benjamini-Hochberg control.
 
 ## 1. Statistical validation (Monte Carlo, `results/validation/`)
 

@@ -123,3 +123,24 @@ def frequency_map(source, diag, pct, box, baseline):
 
 def clear_cache():
     _load.cache_clear()
+
+
+def matched_subsample(source, template, name=None):
+    """Copy `source` keeping only the dates present in `template`.
+
+    Used to check how much of a difference between ERA5 (daily means, every
+    day) and JRA-3Q (00 UTC every 6th day) comes from the sampling alone.
+    """
+    name = name or f"{source}_on_{template}_days"
+    for y in sorted(set(available_years(source)) & set(available_years(template))):
+        out = processed_path(name, y)
+        if out.exists():
+            continue
+        days = _load(template, y)["time"].values.astype("datetime64[D]")
+        src = _load(source, y)
+        keep = np.isin(src["time"].values.astype("datetime64[D]"), days)
+        sub = src.isel(time=np.where(keep)[0])
+        sub.attrs["source"] = name
+        out.parent.mkdir(parents=True, exist_ok=True)
+        sub.to_netcdf(out, encoding={k: {"zlib": True, "complevel": 4} for k in DIAG_VARS})
+    return name

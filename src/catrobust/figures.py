@@ -12,9 +12,11 @@ from . import stats as st  # noqa: E402
 from .config import BREAK_YEAR, COMMON_PERIOD, NORTH_ATLANTIC, PCT_MOG, PCT_SOG  # noqa: E402
 
 ACCENT = "#E8401C"
-COLORS = {"era5": "#111111", "jra3q": "#8C8C8C", "20crv3": ACCENT}
+COLORS = {"era5": "#111111", "jra3q": "#8C8C8C", "20crv3": ACCENT,
+          "era5_on_jra3q_days": "#5B8DB8"}
 LABELS = {"era5": "ERA5 (with aircraft)", "jra3q": "JRA-3Q (with aircraft)",
-          "20crv3": "20CRv3 (surface pressure only)"}
+          "20crv3": "20CRv3 (surface pressure only)",
+          "era5_on_jra3q_days": "ERA5 on JRA-3Q sample days"}
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False,
@@ -53,7 +55,7 @@ def fig_difference(res, out, tag=""):
         src = k.split("_minus_")[0]
         yrs, d = np.array(v["years"]), np.array(v["diff"])
         ax.plot(yrs, d, "o-", ms=3, lw=1.2, color=COLORS.get(src, "k"),
-                label=f"{src.upper()} minus 20CRv3 (step {v['step_1997_sd']:+.2f} sd, "
+                label=f"{LABELS.get(src, src).split(' (')[0]} minus 20CRv3 (step {v['step_1997_sd']:+.2f} sd, "
                       f"p = {v['step_1997_p']:.3g})")
         pre, post = yrs < BREAK_YEAR, yrs >= BREAK_YEAR
         ax.hlines([d[pre].mean(), d[post].mean()], [yrs[pre][0], BREAK_YEAR],

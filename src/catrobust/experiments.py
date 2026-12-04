@@ -73,7 +73,8 @@ def e0_validity(sources, box=NORTH_ATLANTIC):
         r_map = float(np.corrcoef(m1, m2)[0, 1])
         out["pairs"][f"{s}_vs_{ref}"] = dict(
             r_interannual_shear=r_vws, r_interannual_mog=r_mog, r_spatial_mog=r_map)
-    r_min = min(v["r_interannual_shear"] for v in out["pairs"].values())
+    r_min = min(v["r_interannual_shear"] for k, v in out["pairs"].items()
+                if k.split("_vs_")[0] in ("era5", "jra3q"))
     out["control_valid"] = bool(r_min >= 0.6)
     out["rule"] = "20CRv3 is a usable control if detrended interannual shear correlation >= 0.6"
     return out
@@ -160,12 +161,19 @@ def e4_break(sources, box=NORTH_ATLANTIC, diag="TI1", pct=PCT_SOG, season=None):
         pt = st.pettitt(d)
         sr = st.step_regression(d, yrs, BREAK_YEAR)
         mk = st.mann_kendall(d, yrs)
+        # share of this dataset's own 1980-2015 change that the step would explain
+        ya, va = series(s, diag, pct, box, season)
+        ya, va = _period(ya, va, COMMON_PERIOD)
+        sd_a = float(np.std(va, ddof=1))
+        total = st.sen_slope(va, ya)[0] * (ya[-1] - ya[0])
+        share = float(sr["step"] * sd_a / total) if total else None
         out["differences"][f"{s}_minus_20crv3"] = dict(
+            step_share_of_own_change=share,
             years=yrs.tolist(), diff=d.tolist(),
             pettitt_change_year=int(yrs[pt["index"] + 1]), pettitt_p=pt["p"],
             step_1997_sd=sr["step"], step_1997_se=sr["step_se"], step_1997_p=sr["p"],
             residual_trend_sd_per_decade=10 * mk["slope"], residual_trend_p=mk["p"])
-    diffs = out["differences"].values()
+    diffs = [v for k, v in out["differences"].items() if k.split("_minus_")[0] in ("era5", "jra3q")]
     out["artifact_detected"] = bool(all(v["step_1997_p"] < 0.05 and v["step_1997_sd"] > 0
                                         for v in diffs))
     return out
@@ -261,12 +269,12 @@ def summary_markdown(res):
     e4 = res["E4"]
     if e4.get("differences"):
         lines += ["## E4 - Break test on the difference series", "",
-                  "| difference | Pettitt year | Pettitt p | step 1997 (sd) | step p |",
-                  "|---|---|---|---|---|"]
+                  "| difference | Pettitt year | Pettitt p | step 1997 (sd) | step p | step / own change |",
+                  "|---|---|---|---|---|---|"]
         for k, v in e4["differences"].items():
             lines.append(f"| {k} | {v['pettitt_change_year']} | {_fmt(v['pettitt_p'], 3)} | "
                          f"{_fmt(v['step_1997_sd'], 2)} +/- {_fmt(v['step_1997_se'], 2)} | "
-                         f"{_fmt(v['step_1997_p'], 4)} |")
+                         f"{_fmt(v['step_1997_p'], 4)} | {_fmt(v.get('step_share_of_own_change'), 2)} |")
         lines += ["", f"Aircraft-era artifact detected: **{e4['artifact_detected']}**", ""]
     e5 = res.get("E5", {})
     if "rows" in e5:

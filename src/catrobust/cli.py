@@ -2,12 +2,12 @@
 
     python -m catrobust validate                      # Monte Carlo, no data needed
     python -m catrobust synthetic                     # full pipeline on known-truth data
-    python -m catrobust download era5 --start 1979 --end 2022 [--backend cds|wb2]
+    python -m catrobust download era5 --start 1979 --end 2022 [--backend wb2|cds]
     python -m catrobust download 20crv3 --start 1980 --end 2015
-    python -m catrobust download jra3q --start 1980 --end 2022
+    python -m catrobust repair-20crv3                 # re-fetch truncated slices
+    python -m catrobust download jra3q --start 1980 --end 2015
     python -m catrobust process era5 jra3q 20crv3
     python -m catrobust experiments --out results/real
-    python -m catrobust jra3q-catalog                 # inspect GDEX catalog names
 """
 import argparse
 import shutil
@@ -41,6 +41,18 @@ def _download(args):
                 time.sleep(10 * (attempt + 1))
 
 
+def _repair(args):
+    from .data import cr20v3
+    from .data.common import raw_path
+
+    for y in range(args.start, args.end + 1):
+        if not raw_path("20crv3", y).exists():
+            print(f"20crv3 {y}: missing, run download first")
+            continue
+        _, bad = cr20v3.repair_year(y)
+        print(f"20crv3 {y}: " + (f"repaired {bad}" if bad else "ok"))
+
+
 def _process(args):
     for s in args.sources:
         paths = pl.process_source(s, overwrite=args.overwrite)
@@ -50,7 +62,11 @@ def _process(args):
 def _experiments(args):
     from .experiments import run_all
 
-    res = run_all(args.sources, args.out)
+    sources = list(args.sources)
+    if {"era5", "jra3q"} <= set(sources) and pl.available_years("jra3q"):
+        # sampling control: ERA5 kept only on the JRA-3Q sample dates
+        sources.append(pl.matched_subsample("era5", "jra3q"))
+    res = run_all(sources, args.out)
     print((Path(args.out) / "SUMMARY.md").read_text())
     return res
 
@@ -97,9 +113,14 @@ def main(argv=None):
     d.add_argument("source", choices=SOURCES)
     d.add_argument("--start", type=int, default=1980)
     d.add_argument("--end", type=int, default=2015)
-    d.add_argument("--backend", choices=("cds", "wb2"), default="cds")
+    d.add_argument("--backend", choices=("cds", "wb2"), default="wb2")
     d.add_argument("--overwrite", action="store_true")
     d.set_defaults(func=_download)
+
+    r = sub.add_parser("repair-20crv3")
+    r.add_argument("--start", type=int, default=1980)
+    r.add_argument("--end", type=int, default=2015)
+    r.set_defaults(func=_repair)
 
     pr = sub.add_parser("process")
     pr.add_argument("sources", nargs="*", default=list(SOURCES))
@@ -124,8 +145,6 @@ def main(argv=None):
                    help="negative control: no aircraft-era change in the data")
     s.set_defaults(func=_synthetic)
 
-    j = sub.add_parser("jra3q-catalog")
-    j.set_defaults(func=lambda a: __import__("catrobust.data.jra3q", fromlist=["x"]).list_catalog())
 
     args = p.parse_args(argv)
     args.func(args)
