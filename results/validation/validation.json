@@ -1,0 +1,117 @@
+{
+  "setup": {
+    "years": [
+      1980,
+      2015
+    ],
+    "break_year": 1997,
+    "phi": 0.3,
+    "sigma_e": 0.35,
+    "n_sim": 2000,
+    "units": "sd of interannual variability"
+  },
+  "V1_false_positive_rate": {
+    "0.0": {
+      "classic": 0.0505,
+      "hamed_rao": 0.1075,
+      "ar1": 0.0425
+    },
+    "0.3": {
+      "classic": 0.1305,
+      "hamed_rao": 0.172,
+      "ar1": 0.0575
+    },
+    "0.5": {
+      "classic": 0.2245,
+      "hamed_rao": 0.194,
+      "ar1": 0.063
+    }
+  },
+  "V2_power": [
+    {
+      "delta_sd": 0.0,
+      "power_single": 0.0745,
+      "power_difference": 0.0455,
+      "power_pettitt_difference": 0.0145
+    },
+    {
+      "delta_sd": 0.2,
+      "power_single": 0.077,
+      "power_difference": 0.0815,
+      "power_pettitt_difference": 0.083
+    },
+    {
+      "delta_sd": 0.4,
+      "power_single": 0.106,
+      "power_difference": 0.211,
+      "power_pettitt_difference": 0.3485
+    },
+    {
+      "delta_sd": 0.6,
+      "power_single": 0.1295,
+      "power_difference": 0.4065,
+      "power_pettitt_difference": 0.7245
+    },
+    {
+      "delta_sd": 0.8,
+      "power_single": 0.1745,
+      "power_difference": 0.627,
+      "power_pettitt_difference": 0.935
+    },
+    {
+      "delta_sd": 1.0,
+      "power_single": 0.2475,
+      "power_difference": 0.806,
+      "power_pettitt_difference": 0.9815
+    },
+    {
+      "delta_sd": 1.2,
+      "power_single": 0.3125,
+      "power_difference": 0.93,
+      "power_pettitt_difference": 0.996
+    },
+    {
+      "delta_sd": 1.4,
+      "power_single": 0.3835,
+      "power_difference": 0.975,
+      "power_pettitt_difference": 0.9985
+    },
+    {
+      "delta_sd": 1.6,
+      "power_single": 0.4585,
+      "power_difference": 0.995,
+      "power_pettitt_difference": 1.0
+    }
+  ],
+  "V2_min_detectable_step_80pct": {
+    "single_series": null,
+    "difference_series": 1.0,
+    "pettitt_on_difference": 0.8
+  },
+  "V3_trend_inflation": [
+    {
+      "delta_sd": 0.0,
+      "true_trend": 0.4,
+      "mean_estimated_trend": 0.40045403557135273,
+      "inflation_pct": 0.11350889283816556
+    },
+    {
+      "delta_sd": 0.25,
+      "true_trend": 0.4,
+      "mean_estimated_trend": 0.49649973607958947,
+      "inflation_pct": 24.12493401989737
+    },
+    {
+      "delta_sd": 0.5,
+      "true_trend": 0.4,
+      "mean_estimated_trend": 0.6018697293661689,
+      "inflation_pct": 50.46743234154221
+    },
+    {
+      "delta_sd": 1.0,
+      "true_trend": 0.4,
+      "mean_estimated_trend": 0.8049281767425047,
+      "inflation_pct": 101.23204418562617
+    }
+  ]
+}

@@ -1,0 +1,1305 @@
+{
+  "sources": [
+    "era5",
+    "jra3q",
+    "20crv3"
+  ],
+  "tag": "SYNTHETIC DATA, NO ARTIFACT (negative control)",
+  "E0": {
+    "pairs": {
+      "era5_vs_20crv3": {
+        "r_interannual_shear": 0.9903122654931206,
+        "r_interannual_mog": 0.9859030453317712,
+        "r_spatial_mog": 0.9610813158901166
+      },
+      "jra3q_vs_20crv3": {
+        "r_interannual_shear": 0.993910992840318,
+        "r_interannual_mog": 0.9885237375447613,
+        "r_spatial_mog": 0.9636184470948692
+      }
+    },
+    "control_valid": true,
+    "rule": "20CRv3 is a usable control if detrended interannual shear correlation >= 0.6"
+  },
+  "E1": {
+    "MOG": {
+      "first_year": 1980,
+      "last_year": 2020,
+      "n_years": 41,
+      "relative_change_pct": 81.74155165698988,
+      "ci90": [
+        38.77448328745793,
+        168.2216902223798
+      ],
+      "mk_p": 0.002705954904980157,
+      "mk_p_uncorrected": 0.002705954904980157,
+      "published_pct": 37.0
+    },
+    "SOG": {
+      "first_year": 1980,
+      "last_year": 2020,
+      "n_years": 41,
+      "relative_change_pct": 122.93144208037867,
+      "ci90": [
+        70.17519349165995,
+        221.85863519407948
+      ],
+      "mk_p": 0.001034768364748917,
+      "mk_p_uncorrected": 0.001034768364748917,
+      "published_pct": 55.0
+    },
+    "note": "Order-of-magnitude check only: daily means on a 1.5 deg grid and one diagnostic, versus hourly 0.25 deg ERA5 and 21 diagnostics in the published study."
+  },
+  "E2": {
+    "MOG": {
+      "first_year": 1980,
+      "last_year": 2022,
+      "n_years": 43,
+      "relative_change_pct": 98.3120395411743,
+      "ci90": [
+        53.68471747845394,
+        189.991914590802
+      ],
+      "mk_p": 0.0005968673525691415,
+      "mk_p_uncorrected": 0.0005968673525691415,
+      "change_per_decade_pct_of_mean": 15.486490752299366
+    },
+    "SOG": {
+      "first_year": 1980,
+      "last_year": 2022,
+      "n_years": 43,
+      "relative_change_pct": 147.3684210526319,
+      "ci90": [
+        85.01725187741278,
+        256.10958433527566
+      ],
+      "mk_p": 0.0002195059774379171,
+      "mk_p_uncorrected": 0.0002195059774379171,
+      "change_per_decade_pct_of_mean": 17.673653925195236
+    }
+  },
+  "E3": {
+    "era5": {
+      "first_year": 1980,
+      "last_year": 2015,
+      "n_years": 36,
+      "relative_change_pct": 96.05488850771863,
+      "ci90": [
+        47.32041122816873,
+        155.51301950857786
+      ],
+      "mk_p": 0.005079713728338042,
+      "mk_p_uncorrected": 0.004037030653163853,
+      "with_aircraft": true,
+      "ratio_to_20crv3": 1.0109053141769184
+    },
+    "jra3q": {
+      "first_year": 1980,
+      "last_year": 2015,
+      "n_years": 36,
+      "relative_change_pct": 112.5081603342475,
+      "ci90": [
+        49.21273627057956,
+        207.7368082647852
+      ],
+      "mk_p": 0.0046476033334788,
+      "mk_p_uncorrected": 0.0035429573113536783,
+      "with_aircraft": true,
+      "ratio_to_20crv3": 1.1840636008964835
+    },
+    "20crv3": {
+      "first_year": 1980,
+      "last_year": 2015,
+      "n_years": 36,
+      "relative_change_pct": 95.0186799501858,
+      "ci90": [
+        44.06668029822031,
+        152.8329798743834
+      ],
+      "mk_p": 0.002011604283149504,
+      "mk_p_uncorrected": 0.00164949061063413,
+      "with_aircraft": false,
+      "ratio_to_20crv3": 1.0
+    }
+  },
+  "E4": {
+    "individual": {
+      "era5": {
+        "pettitt_change_year": 2000,
+        "pettitt_p": 0.0016708205815651471,
+        "step_1997": {
+          "step": 0.05081431263464915,
+          "step_se": 0.02437431626766469,
+          "p": 0.044907538064823393,
+          "trend": 0.0019436884190982549,
+          "trend_with_step": -0.00016866975091354292,
+          "r1": -0.07603928231798054
+        }
+      },
+      "jra3q": {
+        "pettitt_change_year": 2000,
+        "pettitt_p": 0.000854720791231543,
+        "step_1997": {
+          "step": 0.041952344306821404,
+          "step_se": 0.022887146786261043,
+          "p": 0.07583629960182015,
+          "trend": 0.0020739709264299424,
+          "trend_with_step": 0.0003300060343960562,
+          "r1": -0.042078649690325105
+        }
+      },
+      "20crv3": {
+        "pettitt_change_year": 2000,
+        "pettitt_p": 0.0010944662745152544,
+        "step_1997": {
+          "step": 0.03917813347224693,
+          "step_se": 0.021724605186890362,
+          "p": 0.08046278835584597,
+          "trend": 0.0019858851826064943,
+          "trend_with_step": 0.00035724462771128535,
+          "r1": -0.06486833680671965
+        }
+      }
+    },
+    "differences": {
+      "era5_minus_20crv3": {
+        "years": [
+          1980,
+          1981,
+          1982,
+          1983,
+          1984,
+          1985,
+          1986,
+          1987,
+          1988,
+          1989,
+          1990,
+          1991,
+          1992,
+          1993,
+          1994,
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015
+        ],
+        "diff": [
+          0.11638203968537053,
+          0.4822249254159123,
+          0.05837759660209818,
+          -0.0842645854260613,
+          0.387449839950861,
+          -0.2524595623416711,
+          -0.050313579081989745,
+          0.304132378895431,
+          -0.12859271520558846,
+          -0.04143581379478467,
+          -0.11005715722880294,
+          -0.36924847591058985,
+          0.16982771166739363,
+          0.22153424858587595,
+          -0.07766620568948035,
+          -0.21748875167993326,
+          0.049499831314892884,
+          0.32416729502046626,
+          -0.13896983864104318,
+          0.1323377385397395,
+          -0.7002996312381853,
+          0.2499673761675325,
+          0.16430983290497914,
+          0.11386287721945415,
+          0.11464290462182886,
+          0.08021234444717429,
+          0.6053724418061203,
+          -0.7314916982010503,
+          0.033304355545231756,
+          -0.18425707608173703,
+          -0.3094442011072767,
+          0.3449215418913758,
+          0.2113969020657131,
+          -0.40697822595353494,
+          -0.32288073749573015,
+          -0.0380759272699942
+        ],
+        "pettitt_change_year": 2007,
+        "pettitt_p": 0.6776935891189887,
+        "step_1997_sd": 0.18329079030515716,
+        "step_1997_se": 0.19719921822620837,
+        "step_1997_p": 0.35939505916324865,
+        "residual_trend_sd_per_decade": -0.05532735161153878,
+        "residual_trend_p": 0.294266104304963
+      },
+      "jra3q_minus_20crv3": {
+        "years": [
+          1980,
+          1981,
+          1982,
+          1983,
+          1984,
+          1985,
+          1986,
+          1987,
+          1988,
+          1989,
+          1990,
+          1991,
+          1992,
+          1993,
+          1994,
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015
+        ],
+        "diff": [
+          0.07722298925320159,
+          0.003370417057920627,
+          -0.06615021784128627,
+          -0.1382524487848582,
+          0.03278168663722991,
+          0.11806898273351091,
+          0.20123422601495367,
+          0.2697411478228634,
+          0.023746100481953136,
+          -0.019127319180950453,
+          -0.010551276255199804,
+          -0.32708067158661414,
+          -0.03000787322018028,
+          0.24078942147308008,
+          -0.1862890605364912,
+          -0.2498152485543137,
+          0.07980458529756596,
+          0.37595829720494767,
+          -0.34284733278368806,
+          -0.11215940341032571,
+          -0.5711361244113271,
+          -0.10118422273885153,
+          -0.2650277398896155,
+          0.594474874516898,
+          0.3312399096580907,
+          0.06155095468837146,
+          0.323772206455882,
+          -0.6815027527908439,
+          0.5397071877234683,
+          -0.11566008591374399,
+          0.13540352688365215,
+          0.14185751699456403,
+          -0.07389500597438048,
+          -0.23792098142378593,
+          -0.16766371836416738,
+          0.14554745276247072
+        ],
+        "pettitt_change_year": 2003,
+        "pettitt_p": 0.8800304539159611,
+        "step_1997_sd": 0.017797951580841978,
+        "step_1997_se": 0.1866141501337389,
+        "step_1997_p": 0.9245953650624963,
+        "residual_trend_sd_per_decade": -0.019742073696149172,
+        "residual_trend_p": 0.8168835068089899
+      }
+    },
+    "artifact_detected": false
+  },
+  "E5": {
+    "n_configs": 96,
+    "n_significant_positive_step": 0,
+    "fraction": 0.0,
+    "rows": [
+      {
+        "diag": "TI1",
+        "pct": 98.0,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.05014360036404464,
+        "step_p": 0.6294215742670641,
+        "trend_ratio_era5_20cr": 1.047302791354233,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 98.0,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.17152628414763346,
+        "step_p": 0.15586872287749443,
+        "trend_ratio_era5_20cr": 1.1155817540718471,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 98.0,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.10135502819237541,
+        "step_p": 0.3953126052211664,
+        "trend_ratio_era5_20cr": 0.9667474799277913,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 98.0,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.1632343798295412,
+        "step_p": 0.257101470791936,
+        "trend_ratio_era5_20cr": 1.4167094277879715,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 98.0,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": 0.001113515086398452,
+        "step_p": 0.9924661873971727,
+        "trend_ratio_era5_20cr": 0.9096045482049457,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 98.0,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.18988314805011394,
+        "step_p": 0.1741585972304548,
+        "trend_ratio_era5_20cr": 1.046497502635831,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 98.0,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.11383700529991458,
+        "step_p": 0.3733442518888004,
+        "trend_ratio_era5_20cr": 1.3172225906213926,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 98.0,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.31884275779470145,
+        "step_p": 0.13256169643564342,
+        "trend_ratio_era5_20cr": 0.9648148316403428,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.0,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.12616287088415712,
+        "step_p": 0.22360036207208567,
+        "trend_ratio_era5_20cr": 1.1199951756796345,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.0,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": -0.004845115817918661,
+        "step_p": 0.9723173959892117,
+        "trend_ratio_era5_20cr": 1.411618397200776,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.0,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.20122533620625305,
+        "step_p": 0.20594401188326905,
+        "trend_ratio_era5_20cr": 1.2273252669659098,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.0,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": -0.08145868336500144,
+        "step_p": 0.6638160673510538,
+        "trend_ratio_era5_20cr": 1.2790652845125894,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.0,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": 0.04588933385299859,
+        "step_p": 0.6932569919607856,
+        "trend_ratio_era5_20cr": 1.0865007390125463,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.0,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.05460205272388818,
+        "step_p": 0.7056681767217968,
+        "trend_ratio_era5_20cr": 1.3191673142447282,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.0,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.25053464760504973,
+        "step_p": 0.07078434048160565,
+        "trend_ratio_era5_20cr": 1.0548580627715893,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.0,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.38585717837297473,
+        "step_p": 0.11969546258523478,
+        "trend_ratio_era5_20cr": 0.9351853579762088,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.5,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.023267357052563015,
+        "step_p": 0.8452769043914007,
+        "trend_ratio_era5_20cr": 1.2582326265613224,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.5,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.04316003605573262,
+        "step_p": 0.8369111435680401,
+        "trend_ratio_era5_20cr": 1.3015873015872983,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.5,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.05106901146608255,
+        "step_p": 0.7410083127363924,
+        "trend_ratio_era5_20cr": 1.3137154674137257,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.5,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.015571929541087376,
+        "step_p": 0.9542457610457443,
+        "trend_ratio_era5_20cr": 0.9928526645767987,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.5,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": -0.03198862485325228,
+        "step_p": 0.8084594508023343,
+        "trend_ratio_era5_20cr": 1.234546813853484,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.5,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.04391686450879905,
+        "step_p": 0.8473515757348864,
+        "trend_ratio_era5_20cr": 1.1220116437508016,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.5,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.2169665122385869,
+        "step_p": 0.25488178992434896,
+        "trend_ratio_era5_20cr": 1.4734817146745047,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.5,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.8059857672822385,
+        "step_p": 0.0012609100756253433,
+        "trend_ratio_era5_20cr": 1.0248992865116646,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.9,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.18329079030515716,
+        "step_p": 0.35939505916324865,
+        "trend_ratio_era5_20cr": 1.0109053141769184,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.9,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": -0.22497135939946775,
+        "step_p": 0.341315311851515,
+        "trend_ratio_era5_20cr": 1.4499999999999968,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.9,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.33270419240136617,
+        "step_p": 0.2672559829447265,
+        "trend_ratio_era5_20cr": 0.9015665988379329,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.9,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": -0.30313125859285206,
+        "step_p": 0.30791269688018774,
+        "trend_ratio_era5_20cr": 1.2795721925133998,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.9,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": 0.09222318503590052,
+        "step_p": 0.7074012497112832,
+        "trend_ratio_era5_20cr": 0.8730517091444282,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.9,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": -0.162076127087085,
+        "step_p": 0.5045386196746386,
+        "trend_ratio_era5_20cr": 1.5960130820744505,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.9,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.6166636098525566,
+        "step_p": 0.056895894686353254,
+        "trend_ratio_era5_20cr": 0.8696471855642431,
+        "significant_fdr": false
+      },
+      {
+        "diag": "TI1",
+        "pct": 99.9,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.059673037006287885,
+        "step_p": 0.8486044140166029,
+        "trend_ratio_era5_20cr": 0.5458385799585659,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 98.0,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.05193863673864644,
+        "step_p": 0.3912876138441975,
+        "trend_ratio_era5_20cr": 1.526416680836513,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 98.0,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.04516763979847901,
+        "step_p": 0.6680572480495116,
+        "trend_ratio_era5_20cr": 1.874074500177586,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 98.0,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.07200663386076561,
+        "step_p": 0.3206404867038296,
+        "trend_ratio_era5_20cr": 1.5996122850706964,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 98.0,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.08435765215044735,
+        "step_p": 0.597063492197768,
+        "trend_ratio_era5_20cr": 2.471678411217174,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 98.0,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": 0.03617476639656186,
+        "step_p": 0.7303279707509742,
+        "trend_ratio_era5_20cr": 1.4820117434562707,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 98.0,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.00881368889369629,
+        "step_p": 0.9523468133631905,
+        "trend_ratio_era5_20cr": 1.4656457927336917,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 98.0,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.12686703156386311,
+        "step_p": 0.21374001452544655,
+        "trend_ratio_era5_20cr": 1.5541878348419433,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 98.0,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.1876058384309766,
+        "step_p": 0.1905777430701624,
+        "trend_ratio_era5_20cr": 1.8818284979531639,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.0,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.07859584155221114,
+        "step_p": 0.2884588715916462,
+        "trend_ratio_era5_20cr": 1.6683010095819946,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.0,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.08263511394034481,
+        "step_p": 0.4799149626239779,
+        "trend_ratio_era5_20cr": 2.366690240452621,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.0,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.1137440404633972,
+        "step_p": 0.3456168226350258,
+        "trend_ratio_era5_20cr": 2.052016549599991,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.0,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.16216791079578044,
+        "step_p": 0.3992479846346393,
+        "trend_ratio_era5_20cr": 2.3273568427625158,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.0,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": 0.035226119050517604,
+        "step_p": 0.7626051927297046,
+        "trend_ratio_era5_20cr": 1.6905431518678393,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.0,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.01865282393015574,
+        "step_p": 0.9071703362414927,
+        "trend_ratio_era5_20cr": 1.8248642148541283,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.0,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.041823236904283835,
+        "step_p": 0.6989711397078677,
+        "trend_ratio_era5_20cr": 1.9514324166281933,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.0,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.12284351644804647,
+        "step_p": 0.5401558823109647,
+        "trend_ratio_era5_20cr": 3.234892435795369,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.5,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.05605371828225803,
+        "step_p": 0.5106802041130581,
+        "trend_ratio_era5_20cr": 2.109991040677474,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.5,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.1904309511664097,
+        "step_p": 0.12901412788496935,
+        "trend_ratio_era5_20cr": 3.34839477412372,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.5,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.10832526774532877,
+        "step_p": 0.40055931017027924,
+        "trend_ratio_era5_20cr": 2.3130809143783946,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.5,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.18028952140013035,
+        "step_p": 0.34335085947664834,
+        "trend_ratio_era5_20cr": 4.763344051447044,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.5,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": -0.008940389034941905,
+        "step_p": 0.9519962830749451,
+        "trend_ratio_era5_20cr": 1.731015741697387,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.5,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.199236309971528,
+        "step_p": 0.22462972025853734,
+        "trend_ratio_era5_20cr": 2.0087767940799908,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.5,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.06982152729368092,
+        "step_p": 0.6390881959376707,
+        "trend_ratio_era5_20cr": 2.6323392357875335,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.5,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.3343415542528662,
+        "step_p": 0.1744887401779205,
+        "trend_ratio_era5_20cr": 4.372276569716096,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.9,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": -0.02979969594090101,
+        "step_p": 0.8745613788801434,
+        "trend_ratio_era5_20cr": 5.1636000000002324,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.9,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.33458455229492656,
+        "step_p": 0.2568097563813251,
+        "trend_ratio_era5_20cr": 10.878724150018282,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.9,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": -0.073163689167102,
+        "step_p": 0.7936893871326397,
+        "trend_ratio_era5_20cr": 6.802368221131323,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.9,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.39702604824104487,
+        "step_p": 0.30945809452219764,
+        "trend_ratio_era5_20cr": 5.728346456692018,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.9,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": 0.0636484588156676,
+        "step_p": 0.7512410057794969,
+        "trend_ratio_era5_20cr": 3.6347202381560404,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.9,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.24534966502259883,
+        "step_p": 0.41585944230441585,
+        "trend_ratio_era5_20cr": 2.38461538461542,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.9,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": -0.16329375433775253,
+        "step_p": 0.48925527032104665,
+        "trend_ratio_era5_20cr": 4.793600447781695,
+        "significant_fdr": false
+      },
+      {
+        "diag": "VWS",
+        "pct": 99.9,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": -0.016299960404657327,
+        "step_p": 0.9652157558957993,
+        "trend_ratio_era5_20cr": 1.8911764945794616,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 98.0,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.052276174548206135,
+        "step_p": 0.38304118067851567,
+        "trend_ratio_era5_20cr": 1.5424211032158828,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 98.0,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.05543072055201935,
+        "step_p": 0.5944107367603162,
+        "trend_ratio_era5_20cr": 1.868033543491034,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 98.0,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.06561229932494154,
+        "step_p": 0.34686434927459986,
+        "trend_ratio_era5_20cr": 1.6527527247150622,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 98.0,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.09387438151749165,
+        "step_p": 0.5650555935057264,
+        "trend_ratio_era5_20cr": 2.520062967568652,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 98.0,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": 0.026247681703391694,
+        "step_p": 0.8123036970811197,
+        "trend_ratio_era5_20cr": 1.5056361003013803,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 98.0,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": -0.011701026133507214,
+        "step_p": 0.9348199824564685,
+        "trend_ratio_era5_20cr": 1.4903940706034813,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 98.0,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.15477085818291236,
+        "step_p": 0.13639678456293003,
+        "trend_ratio_era5_20cr": 1.5277618863267015,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 98.0,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.19895164060475512,
+        "step_p": 0.15966228440386498,
+        "trend_ratio_era5_20cr": 1.9353314686607483,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.0,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.06641029046416431,
+        "step_p": 0.3769162984993032,
+        "trend_ratio_era5_20cr": 1.743523096960043,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.0,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.09464056871089407,
+        "step_p": 0.4266126122119196,
+        "trend_ratio_era5_20cr": 2.24038003722773,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.0,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.10735361117040879,
+        "step_p": 0.35865848765947506,
+        "trend_ratio_era5_20cr": 2.074538015333638,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.0,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.15304536216907264,
+        "step_p": 0.42186445247583093,
+        "trend_ratio_era5_20cr": 2.412899426191392,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.0,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": 0.024951985462617902,
+        "step_p": 0.8347157162870988,
+        "trend_ratio_era5_20cr": 1.6618334409296605,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.0,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.043288193551687136,
+        "step_p": 0.7965231230167935,
+        "trend_ratio_era5_20cr": 1.6040562158681841,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.0,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.07279269102252277,
+        "step_p": 0.5243625329228985,
+        "trend_ratio_era5_20cr": 1.940337529284753,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.0,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.13822629306335948,
+        "step_p": 0.48208806704248663,
+        "trend_ratio_era5_20cr": 2.8621597892888366,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.5,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": 0.06827028867133757,
+        "step_p": 0.41695437666319524,
+        "trend_ratio_era5_20cr": 2.102657576377289,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.5,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.22855162767569032,
+        "step_p": 0.055222400150427675,
+        "trend_ratio_era5_20cr": 3.082718634240495,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.5,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": 0.15159531024838288,
+        "step_p": 0.25593969313363396,
+        "trend_ratio_era5_20cr": 2.2824531944213065,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.5,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.19777703494620058,
+        "step_p": 0.27974415646172346,
+        "trend_ratio_era5_20cr": 4.916899529900553,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.5,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": -0.02508281084939467,
+        "step_p": 0.8440371098084516,
+        "trend_ratio_era5_20cr": 1.8424755346155095,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.5,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.17743486685457258,
+        "step_p": 0.2488851275854198,
+        "trend_ratio_era5_20cr": 2.059726296150134,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.5,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": 0.05914305507783458,
+        "step_p": 0.6903448833843118,
+        "trend_ratio_era5_20cr": 2.7171396429996357,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.5,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.30722719132150017,
+        "step_p": 0.21668139212614146,
+        "trend_ratio_era5_20cr": 3.775487435485083,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.9,
+        "box": "north_atlantic",
+        "season": "ALL",
+        "step_sd": -0.033512240632272955,
+        "step_p": 0.8683208767242375,
+        "trend_ratio_era5_20cr": 4.766826323083101,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.9,
+        "box": "north_atlantic",
+        "season": "DJF",
+        "step_sd": 0.2860305656471606,
+        "step_p": 0.26753569012385536,
+        "trend_ratio_era5_20cr": 6.299999999999328,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.9,
+        "box": "na_west",
+        "season": "ALL",
+        "step_sd": -0.0674244665062043,
+        "step_p": 0.8179168930837228,
+        "trend_ratio_era5_20cr": 8.293521875755417,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.9,
+        "box": "na_west",
+        "season": "DJF",
+        "step_sd": 0.3283332156168811,
+        "step_p": 0.35505626363893106,
+        "trend_ratio_era5_20cr": 3.927713969418371,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.9,
+        "box": "na_east",
+        "season": "ALL",
+        "step_sd": 0.061993018123709144,
+        "step_p": 0.7601093217748225,
+        "trend_ratio_era5_20cr": 2.899450312191319,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.9,
+        "box": "na_east",
+        "season": "DJF",
+        "step_sd": 0.26978166440606105,
+        "step_p": 0.35379858786764573,
+        "trend_ratio_era5_20cr": 2.3425925925926454,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.9,
+        "box": "europe",
+        "season": "ALL",
+        "step_sd": -0.14826058488049831,
+        "step_p": 0.5068313785205008,
+        "trend_ratio_era5_20cr": 4.98222580045867,
+        "significant_fdr": false
+      },
+      {
+        "diag": "RIINV",
+        "pct": 99.9,
+        "box": "europe",
+        "season": "DJF",
+        "step_sd": 0.12000910711574347,
+        "step_p": 0.7331390745206426,
+        "trend_ratio_era5_20cr": 1.9363636363636225,
+        "significant_fdr": false
+      }
+    ]
+  }
+}

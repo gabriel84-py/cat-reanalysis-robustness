@@ -1,0 +1,12 @@
+{
+  "title": "catrobust: a three-reanalysis robustness test of clear-air turbulence trends",
+  "upload_type": "software",
+  "description": "Code, validation and synthetic benchmark for testing whether the reported increase in North Atlantic clear-air turbulence in reanalyses is robust to the growth of aircraft observations, by comparing ERA5 and JRA-3Q with the surface-pressure-only reanalysis 20CRv3.",
+  "creators": [
+    {"name": "Jean Vermeille, Gabriel", "affiliation": "Lycee Jean-Vilar, Villeneuve-les-Avignon, France"},
+    {"name": "Jaga--Bouhamouche, Timothe", "affiliation": "Lycee Jean-Vilar, Villeneuve-les-Avignon, France"}
+  ],
+  "license": "MIT",
+  "keywords": ["clear-air turbulence", "reanalysis", "ERA5", "JRA-3Q", "20CRv3", "aviation", "climate change", "change-point detection"],
+  "language": "eng"
+}

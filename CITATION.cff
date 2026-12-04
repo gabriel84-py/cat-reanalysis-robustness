@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "catrobust: a three-reanalysis robustness test of clear-air turbulence trends"
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/gabriel84-py/cat-reanalysis-robustness"
+authors:
+  - family-names: "Jean Vermeille"
+    given-names: "Gabriel"
+    affiliation: "Lycee Jean-Vilar, Villeneuve-les-Avignon, France"
+  - family-names: "Jaga--Bouhamouche"
+    given-names: "Timothe"
+    affiliation: "Lycee Jean-Vilar, Villeneuve-les-Avignon, France"
+keywords:
+  - clear-air turbulence
+  - reanalysis
+  - ERA5
+  - JRA-3Q
+  - 20CRv3
+  - observing system
+  - change-point detection
+abstract: >-
+  Tests whether the reported increase in North Atlantic clear-air turbulence
+  in reanalyses is robust to the growth of aircraft observations after the late
+  1990s, by comparing ERA5 and JRA-3Q with 20CRv3, which assimilates surface
+  pressure only. Includes Monte Carlo validation of the statistical tests and a
+  known-truth synthetic benchmark.

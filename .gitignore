@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+/data/
+*.nc
+*.zarr
+results/real/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
