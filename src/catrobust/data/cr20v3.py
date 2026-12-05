@@ -43,6 +43,7 @@ VALID_RANGE = {"uwnd": (-150.0, 150.0), "vwnd": (-150.0, 150.0),
 # real 20CRv3 fields stay below about 2/3 of these values, while corrupted
 # replies with in-range but scrambled numbers exceed them by far
 MAX_JUMP = {"uwnd": 35.0, "vwnd": 35.0, "air": 10.0, "hgt": 180.0}
+PAUSE_S = 3.0  # pause after each successful request (HTTP 429 otherwise)
 N_SLICES = 3  # one request = one variable, 3 levels, ~4 months, latitude band
 
 
@@ -80,8 +81,11 @@ def _fetch(var, year, part, retries=8):
             edges = np.linspace(0, nt, N_SLICES + 1).astype(int)
             da = ds[var][edges[part]:edges[part + 1], k[0]:k[-1] + 1, j[0]:j[-1] + 1, :].load()
             ds.close()
+            if not np.issubdtype(da["time"].dtype, np.datetime64):
+                raise ValueError("time axis not decoded (partial reply)")
             if not valid(var, da.values):
                 raise ValueError("truncated or invalid OPeNDAP reply")
+            time.sleep(PAUSE_S)  # stay under the server's request-rate limit
             return da
         except Exception:
             if attempt == retries - 1:

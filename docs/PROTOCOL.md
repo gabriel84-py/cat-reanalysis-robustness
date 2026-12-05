@@ -82,6 +82,10 @@ E1, E2, E3 as in README. E5: 3 diagnostics x 4 thresholds x 4 regions x
   1 deg grid points below 35 m/s, 10 K or 180 m). Slices that fail are
   re-downloaded; years that cannot be repaired are left out, never patched.
 - 2026-12-04: the NOAA PSL data server went offline during the download.
-  A PRELIMINARY run uses the 14 20CRv3 years that pass the checks
-  (results/real_preliminary). The pre-registered analysis (all 36 years) is
-  unchanged and will be run with scripts/finish_20crv3.sh.
+  A preliminary run on the 14 20CRv3 years that passed the checks gave a
+  20CRv3 SOG change of +58 %; it was not used for any conclusion.
+- 2026-12-05: PSL back online. All 36 20CRv3 years downloaded or repaired
+  and checked; the pre-registered analysis was run unchanged
+  (results/real). With 36 years the 20CRv3 SOG change is +15 %. The
+  preliminary output was removed from the repository to avoid confusion;
+  the numbers above are kept here for the record.

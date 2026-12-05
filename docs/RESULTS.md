@@ -1,29 +1,30 @@
 # Results to date
 
-Section 0 is the real-data run (ERA5 and JRA-3Q final, 20CRv3 preliminary:
-14 of 36 years). Sections 1-2 validate the method on data with a known answer.
+Section 0 is the real-data run (ERA5, JRA-3Q and 20CRv3, all years).
+Sections 1-2 validate the method on data with a known answer.
 
-## 0. Real data (`results/real_preliminary/`)
+## 0. Real data (`results/real/`)
 
-See README "Results on real data" for the tables and their reading. Figures:
+See README "Results on real data" for the tables and their reading.
 
-![series](../results/real_preliminary/fig1_series.png)
+![series](../results/real/fig1_series.png)
 
 Yearly frequency of the MOG and SOG proxies, relative to each dataset's
-1980-2015 mean; dashed lines are Sen slopes.
+1980-2015 mean; dashed lines are Sen slopes. 20CRv3 rises much less than
+ERA5 and JRA-3Q.
 
-![difference](../results/real_preliminary/fig2_difference_break.png)
+![difference](../results/real/fig2_difference_break.png)
 
 E4: difference of standardized anomalies (aircraft-era reanalysis minus
-20CRv3) on the 14 common years. Horizontal bars are the pre- and post-1997
-means. No significant step.
+20CRv3), 1980-2015. Horizontal bars are the pre- and post-1997 means. No
+significant step (p = 0.45 and 0.92).
 
-![maps](../results/real_preliminary/fig3_maps.png)
+![maps](../results/real/fig3_maps.png)
 
-Where the MOG proxy occurs (% of days above P99, 1980-2015): the three
-reanalyses agree on the geography (spatial r = 0.65-0.70 with 20CRv3).
+Where the MOG proxy occurs (% of days above P99, 1980-2015): the
+reanalyses agree on the geography (spatial r = 0.70-0.73 with 20CRv3).
 
-![sensitivity](../results/real_preliminary/fig4_sensitivity.png)
+![sensitivity](../results/real/fig4_sensitivity.png)
 
 E5: 1997 step for 96 configurations; none is significant after
 Benjamini-Hochberg control.

@@ -5,14 +5,9 @@
 Gabriel Jean Vermeille and Timothe Jaga--Bouhamouche
 Lycee Jean-Vilar, Villeneuve-les-Avignon, France
 
-> **Status (4 December 2026):** ERA5 (1979-2022) and JRA-3Q (1980-2015)
-> have been downloaded, checked day by day and analysed: experiments E1-E3 on
-> the aircraft-era reanalyses are final. The control dataset 20CRv3 is
-> **incomplete**: 14 of its 36 years passed every data check before the NOAA
-> PSL data server went offline (all PSL datasets answered "No such file or
-> directory" from 22:30 CET). E0, E4 and E5 are therefore shown as
-> **preliminary** (`results/real_preliminary/`). `bash scripts/finish_20crv3.sh`
-> completes 20CRv3 and reruns everything into `results/real/`.
+> **Status (5 December 2026):** complete run on real data. ERA5 1979-2022,
+> JRA-3Q 1980-2015 and all 36 years of 20CRv3 (1980-2015), each checked day
+> by day. Results in `results/real/`.
 
 ---
 
@@ -69,13 +64,11 @@ while an aircraft-era step does not.
 
 ## Results on real data
 
-All numbers below come from `results/real_preliminary/results.json`
-(produced by `python -m catrobust experiments`). TI1 = Ellrod index; MOG proxy
-= days above each dataset's own 99th percentile, SOG proxy = above the 99.9th;
+All numbers come from `results/real/results.json` (produced by
+`python -m catrobust experiments`). TI1 = Ellrod index; MOG proxy = days
+above each dataset's own 99th percentile, SOG proxy = above the 99.9th;
 North Atlantic box 40-70N, 70W-10W; 90 % block-bootstrap intervals;
 Mann-Kendall p-values with the AR(1) correction.
-
-### Final (no 20CRv3 needed)
 
 **E1 - Do we reproduce the published ERA5 trend? Yes for the severe class.**
 
@@ -89,55 +82,75 @@ severe-turbulence increase (the published value lies inside our interval); the
 moderate class rises less than published.
 
 **E2 - Extended to 2022:** SOG +35 % [+8, +71] (p = 0.12), MOG +6 %
-[-4, +17] (p = 0.45). The 2016-2022 years are on average 7 % below 2009-2015, so
-the trend weakens when the series is extended.
+[-4, +17] (p = 0.45). The 2016-2022 years are on average 7 % below 2009-2015,
+so the trend weakens when the series is extended.
 
-**E3 (aircraft side) - 1980-2015, SOG proxy:**
+**E3 - Trends 1980-2015, SOG proxy: weaker without aircraft data.**
 
 | dataset | aircraft data | change | 90 % CI | MK p |
 |---|---|---|---|---|
 | ERA5 | yes | +39 % | [+12, +77] | 0.087 |
 | JRA-3Q (00 UTC, every 6th day) | yes | +52 % | [+11, +112] | 0.093 |
 | ERA5 on the same days as JRA-3Q | yes | +55 % | [+20, +100] | 0.11 |
+| **20CRv3** | **no** | **+15 %** | **[-11, +52]** | **0.57** |
 
-Two independent reanalyses with aircraft data agree on a 40-50 % rise.
-Sub-sampling ERA5 like JRA-3Q moves its trend from +39 % to +55 %: sampling
-alone shifts a 36-year trend by about 15 points, which is the size of
-uncertainty to keep in mind when comparing datasets.
+The two reanalyses that assimilate aircraft reports agree on a 40-50 % rise;
+the surface-pressure-only reanalysis shows a rise about three times smaller
+that is not distinguishable from zero. For the MOG proxy: ERA5 +11 %, JRA-3Q
++15 %, 20CRv3 -3 %. The intervals overlap, so the difference itself is not
+significant. Sub-sampling ERA5 like JRA-3Q moves its trend from +39 % to
++55 %: sampling alone shifts a 36-year trend by about 15 points.
 
-### Preliminary (20CRv3: 14 of 36 years)
+**E4 - Is there a step in 1997? No.**
 
-| test | result | reading |
-|---|---|---|
-| E0 interannual correlation of box-mean shear with ERA5 (detrended) | r = 0.08 (ERA5), 0.02 (JRA-3Q) | **fails** the pre-registered r >= 0.6 rule |
-| E0 interannual correlation of MOG frequency | r = 0.77 (ERA5), 0.00 (JRA-3Q) | mixed |
-| E0 spatial correlation of MOG maps | r = 0.65 (ERA5), 0.70 (JRA-3Q) | same geography |
-| E3 SOG change in 20CRv3 (no aircraft data) | +58 % [+20, +123] | **as large as with aircraft data** |
-| E3 ratio of trends ERA5 / 20CRv3 | 0.68 | no excess in the aircraft-era reanalysis |
-| E4 1997 step in ERA5 minus 20CRv3 | +0.59 +/- 0.56 sd, p = 0.31 | not significant |
-| E4 1997 step in JRA-3Q minus 20CRv3 | +0.61 +/- 1.51 sd, p = 0.69 | not significant |
-| E5 configurations with a significant positive step (FDR) | 0 of 96 | no artifact anywhere |
+| difference series | step in 1997 | p | trend left after the step |
+|---|---|---|---|
+| ERA5 minus 20CRv3 | +0.41 +/- 0.53 sd | 0.45 | +0.14 sd/decade, p = 0.28 |
+| JRA-3Q minus 20CRv3 | -0.11 +/- 1.03 sd | 0.92 | +0.33 sd/decade, p = 0.17 |
 
-**Reading so far.** The surface-pressure-only reanalysis, which never sees an
-aircraft report, shows a rise in severe-turbulence days at least as large as
-ERA5 and JRA-3Q. No 1997 step appears in any of 96 configurations. This points
-towards **H0: the rise is not an artifact of aircraft data**. But two cautions
-stop us from claiming it yet: (1) only 14 control years, unevenly spread; (2)
-the pre-registered validity test E0 fails for box-mean shear, so by our own
-decision rule no conclusion on H1 is allowed until the full 36 years are in.
-The ensemble-mean 20CRv3 is much smoother (its box-mean shear is 27 % lower
-than ERA5's), which may hide year-to-year shear variability; this is a
-finding about the control in itself.
+Pettitt tests find no significant change point either (p >= 0.47).
 
-Figures: `results/real_preliminary/fig1_series.png` (time series),
+**E5 - Sensitivity:** 0 of 96 configurations (3 diagnostics x 4 percentiles
+x 4 regions x 2 seasons) show a significant positive 1997 step after
+Benjamini-Hochberg control; the median step is +0.05 sd.
+
+**E0 - Is 20CRv3 a valid control? Not by our pre-registered rule.**
+Detrended year-to-year correlation of box-mean shear with ERA5: r = 0.54
+(JRA-3Q: 0.45), below the 0.60 threshold set in advance. The MOG frequency
+tracks ERA5 well (r = 0.77) and the turbulence maps agree (r = 0.70-0.73).
+The ensemble-mean 20CRv3 is smoother: its box-mean shear is 27 % lower than
+ERA5's.
+
+### What it means
+
+1. **No sign of an abrupt aircraft-data artifact.** If the arrival of AMDAR
+   reports had created the trend, the difference between reanalyses would
+   jump around 1997. It does not, in any of 96 configurations.
+2. **But the rise is three times weaker in the reanalysis that never sees an
+   aircraft** (+15 %, not significant, versus +39 to +52 %). Two readings fit:
+   a gradual influence of the growing observing system (no step, a slow
+   divergence), or a real upper-level change that a surface-pressure-only
+   ensemble mean cannot capture. The divergence trend is itself not
+   significant (p = 0.17-0.28), so the data cannot decide.
+3. **Pre-registered verdict: inconclusive on H1.** The control fails its
+   validity test (r = 0.54 < 0.60), so we do not claim either an artifact or
+   its absence. What we can say: the reported ERA5 increase is reproducible,
+   it is not an abrupt 1997 artifact, and its size depends strongly on which
+   reanalysis is used.
+4. **Lesson on small samples.** A preliminary run with only 14 valid 20CRv3
+   years gave +58 % for the control and suggested the opposite conclusion.
+   With all 36 years it is +15 %. This is why the protocol fixed the period in
+   advance and why we waited for the complete record.
+
+Figures: `results/real/fig1_series.png` (time series),
 `fig2_difference_break.png` (E4), `fig3_maps.png` (where turbulence occurs),
 `fig4_sensitivity.png` (E5).
 
 ### Data quality checks (lessons learned)
 
 - The NOAA PSL OPeNDAP server sometimes returns **truncated replies padded
-  with zeros or scrambled numbers without any error**. 13 of 27 downloaded
-  20CRv3 years were affected (temperatures of 0 K, 120 m/s jumps between
+  with zeros or scrambled numbers without any error**. 13 of the first 27
+  downloaded 20CRv3 years were affected (temperatures of 0 K, 120 m/s jumps between
   neighbouring grid points). `cr20v3.valid()` now checks every day for range,
   flat fields and neighbour jumps, and `repair-20crv3` re-downloads only the
   bad slices. Unit tests cover these cases.
@@ -233,8 +246,9 @@ Step by step:
   to 21 diagnostics.
 - JRA-3Q is sub-sampled (00 UTC every 6th day) to keep the download to
   about 200 MB; the matched ERA5 control shows what this does to a trend.
-- The 20CRv3 files are ensemble means; experiment E0 tests whether they still
-  track ERA5 from year to year (so far: not for box-mean shear).
+- The 20CRv3 files are ensemble means; they track ERA5's year-to-year shear
+  only partly (r = 0.54). Individual ensemble members would be a better
+  control and are the natural next step.
 
 ## Repository layout
 
@@ -243,7 +257,7 @@ src/catrobust/   diagnostics.py  stats.py  pipeline.py  experiments.py
                  validation.py   figures.py  cli.py  config.py
                  data/ era5.py jra3q.py cr20v3.py synthetic.py common.py
 tests/           unit tests (diagnostics, statistics, pipeline, data checks)
-results/         real_preliminary/, validation/, synthetic/, synthetic_null/
+results/         real/, validation/, synthetic/, synthetic_null/
 docs/            PROTOCOL.md, RESULTS.md
 notebooks/       run_on_colab.ipynb
 demo/            3D visualisation of the diagnostics on an idealised jet
@@ -285,9 +299,9 @@ Les reanalyses meteo indiquent +55 % de turbulence en air clair severe au-dessus
 de l'Atlantique Nord entre 1979 et 2020. Nous testons si une partie de cette
 hausse vient de l'arrivee massive des mesures d'avions dans les modeles vers
 1997, en comparant ERA5 et JRA-3Q (avec avions) a 20CRv3 (pression au sol
-seulement). Sur les vraies donnees, nous retrouvons +48 % dans ERA5 (publie :
-+55 %) et +52 % dans JRA-3Q. Resultat preliminaire (14 annees de 20CRv3 sur 36,
-le serveur NOAA etant tombe en panne) : la reanalyse sans avions montre une
-hausse aussi forte (+58 %) et aucune marche en 1997 (0 configuration sur 96).
-Cela va dans le sens d'un signal climatique reel, mais notre propre test de
-validite (E0) n'est pas encore passe : conclusion apres les 36 annees.
+seulement). Nous retrouvons +48 % dans ERA5 (publie : +55 %) et +52 % dans
+JRA-3Q. Sur 1980-2015, la reanalyse sans avions ne monte que de +15 % (non
+significatif), mais aucune marche n'apparait en 1997 (0 configuration sur 96).
+Il n'y a donc pas d'artefact brutal, mais la taille de la hausse depend
+fortement de la reanalyse. Notre test de validite fixe a l'avance (E0) echoue
+de peu (r = 0,54 < 0,60) : conclusion officielle non tranchee sur H1.
