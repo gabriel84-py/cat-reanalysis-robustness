@@ -6,7 +6,6 @@ venv/
 /data/
 *.nc
 *.zarr
-results/real/
 .ipynb_checkpoints/
 .DS_Store
 .idea/
