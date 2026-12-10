@@ -93,5 +93,4 @@ frequency of extremes reacts very non-linearly to shear.
 
 ## 3. Real data
 
-Pending. Run `python -m catrobust experiments --out results/real` after the
-downloads; `results/real/SUMMARY.md` will be produced automatically.
+Done: see section 0 above and `results/real/`.
